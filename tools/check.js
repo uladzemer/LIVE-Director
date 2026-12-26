@@ -11,6 +11,7 @@ p.on("console", (m) => {
   if (m.type() === "error") console.log(m.text().slice(0, 200));
 });
 await p.goto("http://localhost:5173");
+await p.click("#forumStart");
 await p
   .waitForSelector("#loading", { state: "detached", timeout: 12000 })
   .catch(() => {});

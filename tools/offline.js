@@ -22,7 +22,11 @@ const code = output.filter((o) => o.type === "chunk");
 const css = output.find((o) => o.fileName.endsWith(".css")).source;
 assert.equal(code.length, 1, "Offline build must contain one JavaScript entry");
 assert.equal(output.length, 3, "External dependencies left in offline build");
-const mime = { ".webp": "image/webp", ".glb": "model/gltf-binary" };
+const mime = {
+  ".webp": "image/webp",
+  ".glb": "model/gltf-binary",
+  ".mp4": "video/mp4",
+};
 const packed = [];
 for (const name of readdirSync("public").sort()) {
   const type = mime[extname(name)];

@@ -78,6 +78,20 @@ try {
     });
   };
   await p.goto(base);
+  await p.waitForSelector("#watch");
+  assert.ok(
+    await p.evaluate(() =>
+      [...document.querySelectorAll(".choices img")].every(
+        (i) => i.naturalWidth > 0,
+      ),
+    ),
+  );
+  await tap("#watch");
+  await p.waitForFunction(
+    () => document.querySelector("video")?.currentTime > 0.2,
+  );
+  await p.getByText("Закрыть", { exact: true }).tap();
+  await tap("#forumStart");
   await ready();
   assert.equal(
     await p.locator("footer a.source").getAttribute("href"),

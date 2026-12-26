@@ -872,3 +872,183 @@ select,
     height: 56px;
   }
 }
+body:has(#launch) {
+  overflow: hidden;
+}
+#launch {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, #1c2944, transparent 67%), #0d0f13;
+  display: flex;
+  overflow: auto;
+  z-index: 3;
+  padding: 24px 0;
+}
+.welcome {
+  width: min(92%, 880px);
+  margin: auto;
+  text-align: center;
+}
+.identity .brand {
+  justify-content: center;
+  margin: 0;
+  width: auto;
+}
+.welcome h2 {
+  font-size: clamp(24px, 4vw, 42px);
+  letter-spacing: -0.04em;
+  margin: 20px 0 26px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.choices button {
+  display: grid;
+  height: auto;
+  gap: 8px;
+  text-align: left;
+  justify-content: stretch;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 0 0 22px;
+  background: #191e27;
+}
+.choices img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.choices button > *:not(img) {
+  margin-inline: 22px;
+}
+.choices span {
+  color: #9faecc;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  font-size: 11px;
+}
+.choices b {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.choices small {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #d3d9e7;
+}
+.choices i {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 10px;
+}
+.choices button:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  filter: brightness(1.07);
+}
+#watch {
+  margin: 24px auto 4px;
+  padding: 0 22px;
+  height: 46px;
+}
+.welcome .source {
+  display: inline-block;
+  margin: 0;
+}
+dialog:has(video) {
+  width: min(94vw, calc(48dvh + 10px));
+  padding: 12px;
+  text-align: center;
+}
+dialog:has(video) h2 {
+  display: none;
+}
+dialog video {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+  aspect-ratio: 9/16;
+  background: #090a0d;
+}
+dialog:has(video) button {
+  margin-bottom: 0;
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  #launch {
+    padding: 14px 0;
+  }
+  .welcome h2 {
+    margin: 12px 0 16px;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .choices button {
+    gap: 4px;
+    padding-bottom: 12px;
+  }
+  .choices button > *:not(img) {
+    margin-inline: 15px;
+  }
+  .choices img {
+    height: clamp(84px, 17dvh, 172px);
+    margin-bottom: 6px;
+    object-position: center 38%;
+  }
+  .choices small {
+    font-size: 13px;
+  }
+  .choices i {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .choices b {
+    font-size: 20px;
+  }
+  #watch {
+    margin-top: 14px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #launch {
+    padding: 8px 0;
+  }
+  .welcome h2 {
+    display: none;
+  }
+  .choices {
+    margin-top: 8px;
+  }
+  .choices button {
+    gap: 3px;
+    padding-bottom: 10px;
+  }
+  .choices img {
+    height: 30dvh;
+    margin-bottom: 4px;
+  }
+  .choices small {
+    display: none;
+  }
+  .choices b {
+    font-size: 18px;
+  }
+  .choices i {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  #watch {
+    display: inline-flex;
+    margin: 8px 16px 0 0;
+    height: 36px;
+  }
+  dialog:has(video) {
+    max-height: 96dvh;
+    width: 210px;
+  }
+}

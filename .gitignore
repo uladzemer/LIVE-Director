@@ -4,3 +4,6 @@ raw/
 offline/
 preview/*.zip
 *.log
+.env*
+threads/
+.eleven.env

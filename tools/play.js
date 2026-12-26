@@ -26,7 +26,19 @@ try {
     });
   });
   await page.goto("http://localhost:5173");
+  await page.click("#sportStart");
   await page.waitForSelector("#loading", { state: "detached" });
+  assert.equal(await page.locator("#level b").innerText(), "Футбол");
+  await page.reload();
+  await page.click("#forumStart");
+  await page.waitForSelector("#loading", { state: "detached" });
+  await page.click("#help");
+  await page.getByText("Посмотреть инструкцию").click();
+  await page.waitForFunction(
+    () => document.querySelector("video")?.currentTime > 0.2,
+  );
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("video", { state: "detached" });
   const tick = async (n) => {
     await page.evaluate((t) => (window.step = t), n);
     await page.waitForFunction(() => window.step === 0);

@@ -1,6 +1,7 @@
-import "@fontsource-variable/inter";
+﻿import "@fontsource-variable/inter";
 import "./style.css";
 import { compactGPU } from "./device.js";
+import { resource } from "./resource.js";
 import {
   createIcons,
   PanelsTopLeft,
@@ -214,6 +215,7 @@ $("#help").onclick = () =>
   popup(
     "Как вести эфир",
     "<p>Слева зелёный PREVIEW — ваш следующий кадр. Справа красный PROGRAM — то, что видит зритель.</p><p>Выберите камеру 1–4. Если нужный план уже готов, нажмите «В эфир». Чтобы изменить кадр, выберите объект, нажмите «Подготовить кадр» и дождитесь готовности. Зал снимает CAM 04.</p><p>Часы запускаются с первой команды или склейки. Держите нужный план минимум две секунды. Следите за сменой события, избегайте скачков ракурса и лишних склеек.</p><p>В настройках доступны ручной зум и скорость наведения.</p>",
+    { "Посмотреть инструкцию": guide },
   );
 $("#settings").onclick = () =>
   popup(
@@ -322,7 +324,7 @@ function stepReview(direction) {
   review = Math.max(0, Math.min(m.duration, review + direction / 30));
 }
 dialog.oncancel = (e) => {
-  if (m.finished) {
+  if (m?.finished) {
     e.preventDefault();
     if (review != null) results();
   }
@@ -411,9 +413,34 @@ function loop(now) {
   }
   stage.draw(m, views);
 }
-useLevel(level)
-  .then(() => requestAnimationFrame(loop))
-  .catch((e) => {
-    $("#loading").textContent = e.message;
-    console.error(e);
-  });
+const launch = $("#launch");
+$(".identity").append($(".brand").cloneNode(true));
+const shell = [$("header"), $("main")];
+shell.forEach((el) => (el.inert = true));
+function launchGame(next) {
+  launch.remove();
+  shell.forEach((el) => (el.inert = false));
+  useLevel(next).then(() => requestAnimationFrame(loop));
+}
+$("#forumStart").onclick = () => launchGame(forum);
+$("#sportStart").onclick = () => launchGame(football);
+function guide() {
+  popup(
+    "Как играть",
+    '<video controls autoplay playsinline aria-label="Первый эфир"></video>',
+    {},
+    "Закрыть",
+  );
+  const player = dialog.querySelector("video");
+  player.src = resource("guide.mp4");
+  // Help closes just before this dialog reopens. Its queued close event
+  // must not stop the new video.
+  function stopGuide() {
+    if (dialog.open && player.isConnected) return;
+    dialog.removeEventListener("close", stopGuide);
+    player.pause();
+    player.remove();
+  }
+  dialog.addEventListener("close", stopGuide);
+}
+$("#watch").onclick = guide;
