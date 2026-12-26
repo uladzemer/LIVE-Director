@@ -582,6 +582,14 @@ dialog:has(.reviewControl) > button {
   }
 }
 @media (max-width: 368px) {
+  .brand {
+    font-size: 15px;
+    gap: 3px;
+  }
+  .brand svg {
+    width: 26px;
+    margin-right: 3px;
+  }
   h1 {
     font-size: 13px;
   }
@@ -711,7 +719,7 @@ select,
   .brand {
     width: auto;
     font-size: 15px;
-    margin: 0;
+    margin: 0 10px 0 0;
   }
   header .brand svg {
     width: 25px;

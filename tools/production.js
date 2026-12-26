@@ -79,10 +79,33 @@ try {
   };
   await p.goto(base);
   await ready();
+  assert.equal(
+    await p.locator("footer a.source").getAttribute("href"),
+    "https://github.com/uladzemer/LIVE-Director",
+  );
   await layout("touch");
   for (const width of [320, 360, 412, 768]) {
     await p.setViewportSize({ width, height: 820 });
     await layout("touch" + width);
+  }
+  for (const [width, height] of [
+    [320, 568],
+    [568, 320],
+    [844, 390],
+    [768, 1024],
+    [1024, 768],
+    [1180, 820],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await layout("touch" + width + "x" + height);
+    assert.ok(
+      await p.evaluate(
+        () =>
+          document.querySelector("#take").getBoundingClientRect().bottom <=
+          innerHeight,
+      ),
+      "Take button below fold at " + width,
+    );
   }
   await p.setViewportSize({ width: 390, height: 844 });
   await tap("#take");
