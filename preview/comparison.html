@@ -1,0 +1,359 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>LIVE DIRECTOR · Персонажи до и после</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --yellow: #ffd04b;
+        --green: #50e5ae;
+        --border: #30353e;
+        --muted: #aab3c1;
+      }
+      body {
+        margin: 0;
+        background: #0c0e12;
+        color: #f6f7fc;
+        font:
+          16px/1.45 system-ui,
+          Arial,
+          sans-serif;
+      }
+      main,
+      header {
+        width: min(1340px, 93%);
+        margin: auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 23px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      strong {
+        font-size: 21px;
+        letter-spacing: -1px;
+        font-weight: 900;
+        font-style: italic;
+      }
+      strong::before {
+        content: "";
+        display: inline-block;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--yellow) 0 5px,
+          transparent 5px 9px
+        );
+        width: 23px;
+        height: 20px;
+        transform: skewX(-19deg);
+        margin: 0 13px 0 5px;
+        vertical-align: -2px;
+      }
+      strong i,
+      a {
+        color: var(--yellow);
+      }
+      a {
+        text-underline-offset: 4px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        font-size: clamp(24px, 3.3vw, 40px);
+        letter-spacing: -0.035em;
+        margin: 32px 0 18px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 21px;
+      }
+      button {
+        cursor: pointer;
+        background: #1c2028;
+        border: 1px solid var(--border);
+        font: inherit;
+        font-size: 14px;
+        min-height: 43px;
+        font-weight: 600;
+        color: #ebedf5;
+        border-radius: 7px;
+        padding: 8px 17px;
+      }
+      button:hover {
+        background: #303642;
+      }
+      :focus-visible {
+        outline: 3px solid #91c0ff;
+        outline-offset: 3px;
+      }
+      button[aria-pressed="true"] {
+        background: var(--yellow);
+        border-color: var(--yellow);
+        color: #11141a;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      figure {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #181c22;
+      }
+      figcaption {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #d2d8e4;
+        padding: 10px 14px;
+        font-weight: 650;
+        font-size: 14px;
+      }
+      figcaption::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      figure:last-child figcaption {
+        color: var(--green);
+      }
+      figcaption span {
+        margin-left: auto;
+        font:
+          12px/1.3 ui-monospace,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.06em;
+      }
+      img,
+      video {
+        display: block;
+        aspect-ratio: 16/9;
+        width: 100%;
+        height: auto;
+        background: #060810;
+      }
+      img {
+        cursor: zoom-in;
+      }
+      p {
+        margin: 14px 0 36px;
+        color: #d2d8e4;
+        max-width: 90ch;
+        min-height: 2.9em;
+      }
+      aside {
+        padding-top: 26px;
+        border-top: 1px solid var(--border);
+      }
+      .movie {
+        max-width: 960px;
+        margin: auto;
+      }
+      h2 {
+        font-size: clamp(19px, 2.6vw, 27px);
+        margin: 0 0 6px;
+        letter-spacing: -0.02em;
+      }
+      small {
+        font-size: 14px;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 18px;
+      }
+      video {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 20px 0 54px;
+      }
+      @media (max-width: 760px) {
+        section {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        strong {
+          font-size: 17px;
+        }
+        strong::before {
+          height: 16px;
+          width: 18px;
+          margin-right: 7px;
+        }
+        header {
+          padding: 14px 0;
+          font-size: 14px;
+        }
+        h1 {
+          margin: 18px 0 12px;
+        }
+        nav {
+          gap: 6px;
+          margin-bottom: 13px;
+        }
+        button {
+          font-size: 13px;
+          padding: 6px 10px;
+          min-height: 38px;
+        }
+        figcaption {
+          padding: 6px 11px;
+          font-size: 13px;
+        }
+        p {
+          font-size: 15px;
+          min-height: auto;
+          margin-bottom: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>LIVE <i>DIRECTOR</i></strong
+      ><a id="app" href="../">Открыть игру ↗</a>
+    </header>
+    <main>
+      <h1>«Форум» до и после</h1>
+      <nav aria-label="Выберите план">
+        <button aria-pressed="true">Два спикера</button>
+        <button aria-pressed="false">Алексей</button>
+        <button aria-pressed="false">Анна</button>
+        <button aria-pressed="false">Ведущий</button>
+        <button aria-pressed="false">Зрители</button>
+        <button aria-pressed="false">Общий план</button>
+      </nav>
+      <section aria-label="Кадры из игры">
+        <figure>
+          <figcaption>Первая версия<span>ДО</span></figcaption>
+          <a href="oldPair.png"
+            ><img
+              src="oldPair.png"
+              width="900"
+              height="506"
+              alt="Два спикера в первой версии"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>Новая версия<span>ПОСЛЕ</span></figcaption>
+          <a href="forum.png"
+            ><img
+              src="forum.png"
+              width="1280"
+              height="720"
+              alt="Два спикера в новой версии"
+          /></a>
+        </figure>
+      </section>
+      <p aria-live="polite">
+        Анна вступает в разговор. Алексей поворачивается к ней и слушает,
+        опираясь на подлокотник. Руки и ноги меняют положение вместе с корпусом.
+      </p>
+      <aside>
+        <div class="movie">
+          <h2>Посмотрите, как двигаются участники</h2>
+          <small
+            >«Форум» и «Футбол» · 31 секунда · Кадры из игры без звука</small
+          >
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="football.png"
+            src="live-director.mp4"
+            aria-label="Демонстрация двух уровней"
+          ></video>
+          <footer>
+            <a href="live-director.mp4" download>Скачать ролик ↓</a
+            ><a href="#top">К сравнению ↑</a>
+          </footer>
+        </div>
+      </aside>
+    </main>
+    <script>
+      const shots = [
+        ["oldPair", "forum", document.querySelector("p").textContent],
+        [
+          "oldAlex",
+          "alex",
+          "Алексей выделяет важные слова жестами. На крупном плане видны движение пальцев, мимика и петличный микрофон на лацкане.",
+        ],
+        [
+          "oldAnna",
+          "anna",
+          "Анна сначала раскрывает правую ладонь, затем подчёркивает мысль левой рукой. Во время паузы она возвращает руки на колени.",
+        ],
+        [
+          "oldHost",
+          "host",
+          "Ведущий сверяется с карточками, поднимает взгляд и задаёт вопрос. Одна рука держит карточки, другая свободна для жестов.",
+        ],
+        [
+          "oldCrowd",
+          "crowd",
+          "Зрители следят за говорящим и начинают хлопать в разное время. У каждого свой темп, размах рук и наклон корпуса.",
+        ],
+        [
+          "oldWide",
+          "wide",
+          "Три участника сидят под разными углами. Общий план показывает, как они переносят вес, опираются на кресла и поворачиваются к собеседнику.",
+        ],
+      ];
+      const buttons = Array.from(document.querySelectorAll("nav button"));
+      const pictures = Array.from(document.querySelectorAll("figure img"));
+      const caption = document.querySelector("p");
+      buttons.forEach((button, index) => {
+        button.onclick = () => {
+          const shot = shots[index];
+          pictures.forEach((img, n) => {
+            img.src = img.parentElement.href = shot[n] + ".png";
+            img.alt =
+              button.textContent +
+              (n === 0 ? " в первой версии" : " в новой версии");
+          });
+          buttons.forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === button)),
+          );
+          caption.textContent = shot[2];
+        };
+        button.onkeydown = (e) => {
+          if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+          e.preventDefault();
+          const next =
+            buttons[
+              (index + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) %
+                buttons.length
+            ];
+          next.focus();
+          next.click();
+        };
+      });
+      if (location.protocol === "file:")
+        document.querySelector("#app").href = "http://localhost:5173/";
+    </script>
+  </body>
+</html>

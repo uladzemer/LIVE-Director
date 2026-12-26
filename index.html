@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>LIVE DIRECTOR — Симулятор эфира</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 32" width="37">
+          <path
+            fill="#ffce44"
+            d="M0 30 10 2H17L7 30ZM11 30 21 2H28L18 30ZM22 30 32 2H39L29 30Z"
+          /></svg
+        >LIVE <span>DIRECTOR</span>
+      </div>
+      <button id="level">
+        <i data-lucide="panels-top-left"></i><b>Форум</b
+        ><i data-lucide="chevron-down"></i>
+      </button>
+      <button id="mode">
+        <i data-lucide="graduation-cap"></i><b>Обучение</b
+        ><i data-lucide="chevron-down"></i>
+      </button>
+      <div class="space"></div>
+      <button id="pause" title="Пауза / продолжить">
+        <i data-lucide="pause"></i>
+      </button>
+      <button id="help" title="Как играть">
+        <i data-lucide="circle-help"></i>
+      </button>
+      <button id="settings" title="Настройки">
+        <i data-lucide="settings"></i>
+      </button>
+    </header>
+    <main>
+      <section class="top">
+        <h1>Режиссёрский пульт</h1>
+        <div class="space"></div>
+        <span class="live">● LIVE</span><time>00:00</time
+        ><small id="total">/ 01:36</small>
+      </section>
+      <section class="monitors">
+        <div class="screen green">
+          <canvas></canvas><strong>● &nbsp;PREVIEW</strong><code></code
+          ><em></em>
+        </div>
+        <div class="screen red">
+          <canvas></canvas><strong>● &nbsp;PROGRAM</strong><code></code
+          ><em></em>
+        </div>
+      </section>
+      <section id="cams"></section>
+      <section class="desk">
+        <article>
+          <div class="line">
+            <i data-lucide="target"></i><label id="objective">ЗАДАНИЕ</label
+            ><span id="number"></span>
+            <div class="space"></div>
+            <small id="left"></small>
+          </div>
+          <h2></h2>
+          <div id="tip"></div>
+          <div id="meter"></div>
+        </article>
+        <article>
+          <div class="line">
+            <i data-lucide="headphones"></i><label id="operator"></label>
+            <div class="space"></div>
+            <small id="ready"></small>
+          </div>
+          <div class="commands">
+            <select id="shot" aria-label="План"></select
+            ><button id="prepare">
+              <i data-lucide="scan"></i>Подготовить кадр
+            </button>
+          </div>
+          <div id="pro" hidden>
+            Скорость
+            <select id="speed">
+              <option>1</option>
+              <option>0.6</option>
+              <option>1.5</option>
+            </select>
+            Зум
+            <select id="zoom">
+              <option>1</option>
+              <option>0.85</option>
+              <option>1.15</option>
+            </select>
+          </div>
+        </article>
+        <button id="take">
+          <i data-lucide="radio"></i>В эфир <kbd>Space</kbd>
+        </button>
+      </section>
+      <footer>
+        <kbd>1</kbd>–<kbd>4</kbd> Выбор камеры <kbd>Enter</kbd> Подготовить кадр
+        <kbd>Space</kbd> В эфир
+        <div class="space"></div>
+        <a
+          class="source"
+          href="https://github.com/uladzemer/LIVE-Director"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Проект на GitHub ↗</a
+        >
+        <button id="reset">
+          <i data-lucide="rotate-ccw"></i>Начать заново
+        </button>
+      </footer>
+    </main>
+    <div id="loading">Подготовка студии…</div>
+    <dialog></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
