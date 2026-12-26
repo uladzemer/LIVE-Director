@@ -40,6 +40,7 @@ export function studio(level) {
   // Update the shared scene graph once for all camera views.
   scene.matrixWorldAutoUpdate = false;
   let frame = 0;
+  const aims = [];
   function render(op, t, targets, leadIn) {
     const w = Math.min(
       compactGPU()
@@ -80,6 +81,7 @@ export function studio(level) {
         )
         .add(camera.position);
     }
+    if (op.progress) aims[op.id] = aim;
     camera.lookAt(aim);
     camera.fov =
       (2 *
@@ -129,6 +131,7 @@ export function studio(level) {
   }
 
   return {
+    aims,
     async preload() {
       animate(0, 0);
       scene.updateMatrixWorld();

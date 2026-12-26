@@ -1,5 +1,6 @@
 ﻿import "@fontsource-variable/inter";
 import "./style.css";
+import { drawPlan, feedback } from "./plan.js";
 import { compactGPU } from "./device.js";
 import { resource } from "./resource.js";
 import {
@@ -15,6 +16,9 @@ import {
   Scan,
   Radio,
   RotateCcw,
+  ArrowUpRight,
+  ArrowRight,
+  CirclePlay,
 } from "lucide";
 import { loadActors } from "./actors.js";
 import { studio } from "./cameras.js";
@@ -36,6 +40,9 @@ createIcons({
     Scan,
     Radio,
     RotateCcw,
+    ArrowUpRight,
+    ArrowRight,
+    CirclePlay,
   },
 });
 const $ = (s) => document.querySelector(s),
@@ -51,7 +58,7 @@ const cams = Array.from({ length: 4 }, (_, i) => {
   $("#cams").append(b);
   return b;
 });
-const views = [...document.querySelectorAll("canvas")];
+const views = [...document.querySelectorAll(".monitors canvas, #cams canvas")];
 const clock = (t) =>
   [Math.floor(t / 60), Math.floor(t % 60)]
     .map((n) => String(n).padStart(2, "0"))
@@ -113,7 +120,8 @@ function refresh(change = false) {
   if (m.finished) return;
   const { cue, current: op, t } = m,
     busy = op.progress(t) < 1;
-  const got = m.done.has(m.index);
+  const got = m.done.has(m.index) && m.ops[m.pg].key === cue.key;
+  $("#duration").textContent = running ? clock(t - m.timeline.at(t).t) : "";
   $("time").textContent = clock(t);
   $("#objective").textContent = advanced ? "СОБЫТИЕ" : "ЗАДАНИЕ";
   $("#number").textContent = m.index + 1 + " / " + level.events.length;
@@ -127,7 +135,7 @@ function refresh(change = false) {
     m.canFrame(m.pv, following) &&
     !m.ops.some((o) => o.key === following);
   const tip = got
-    ? "✓ Кадр засчитан. Удерживайте план."
+    ? "✓ Кадр засчитан. " + feedback(cue, level)
     : t > cue.moment && t - m.hold > cue.moment + 1e-8
       ? "Момент уже прошёл. Завершите эфир плавно."
       : liveTarget
@@ -220,7 +228,7 @@ $("#help").onclick = () =>
 $("#settings").onclick = () =>
   popup(
     "Настройки",
-    "<p>Дополнительные настройки оператора — скорость наведения и масштаб.</p>",
+    "<p>В режиме PRO видны позиции камер и направления съёмки. Зелёная линия показывает PREVIEW, красная — PROGRAM. Можно менять скорость наведения и масштаб.</p>",
     {
       [$("#pro").hidden ? "Показать настройки PRO" : "Скрыть настройки PRO"]:
         () => {
@@ -412,9 +420,10 @@ function loop(now) {
     refresh(old !== m.index);
   }
   stage.draw(m, views);
+  if (!$("#pro").hidden) drawPlan($("#pro canvas"), m, stage.aims);
 }
 const launch = $("#launch");
-$(".identity").append($(".brand").cloneNode(true));
+$(".identity").prepend($(".brand").cloneNode(true));
 const shell = [$("header"), $("main")];
 shell.forEach((el) => (el.inert = true));
 function launchGame(next) {

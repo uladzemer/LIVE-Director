@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+﻿import { mkdirSync } from "node:fs";
 mkdirSync("raw", { recursive: true });
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -46,13 +46,17 @@ try {
   const key = (k) => page.keyboard.press(k);
   await key("Space");
   assert.match(await page.locator(".screen.red code").innerText(), /02/);
-  for (const [i, c] of [1, 3, 4, 2, 1, 2, 1].entries()) {
-    await tick(i === 0 ? 12 : 10);
+  await tick(2);
+  assert.equal(await page.textContent("#duration"), "00:02");
+  assert.match(await page.textContent("#tip"), /говорящий/);
+  for (const c of [1, 3, 4, 2, 1, 2, 1]) {
+    await tick(10);
     await key(String(c));
     await key("Enter");
     await page.waitForSelector("#take:disabled");
     await tick(2);
     await key("Space");
+    assert.equal(await page.textContent("#duration"), "00:00");
     console.log(
       await page.locator("h2").first().innerText(),
       await page.locator(".screen.red code").innerText(),
@@ -154,6 +158,19 @@ try {
   assert.equal(await page.locator("#tip").innerText(), "");
   await page.click("#settings");
   await page.getByText("Показать настройки PRO").click();
+  await page.waitForFunction(() => {
+    const plan = document.querySelector("#pro canvas");
+    const pixels = plan
+      .getContext("2d")
+      .getImageData(0, 0, plan.width, plan.height).data;
+    let program = 0,
+      preview = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i] === 255 && pixels[i + 1] === 82) program++;
+      if (pixels[i] === 70 && pixels[i + 1] === 226) preview++;
+    }
+    return program > 50 && preview > 50;
+  });
   await page.selectOption("#zoom", "1.15");
   await page.click("#prepare");
   await page.waitForSelector("#take:disabled");

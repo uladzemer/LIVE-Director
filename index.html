@@ -39,17 +39,20 @@
       <section class="top">
         <h1>Режиссёрский пульт</h1>
         <div class="space"></div>
-        <span class="live">● LIVE</span><time>00:00</time
+        <span class="live">LIVE</span><time>00:00</time
         ><small id="total">/ 01:36</small>
       </section>
       <section class="monitors">
         <div class="screen green">
-          <canvas></canvas><strong>● &nbsp;PREVIEW</strong><code></code
-          ><em></em>
+          <canvas></canvas><strong>PREVIEW</strong><code></code><em></em>
         </div>
         <div class="screen red">
-          <canvas></canvas><strong>● &nbsp;PROGRAM</strong><code></code
-          ><em></em>
+          <canvas></canvas><strong>PROGRAM</strong><code></code><em></em
+          ><output
+            id="duration"
+            aria-live="off"
+            title="Длительность плана в эфире"
+          ></output>
         </div>
       </section>
       <section id="cams"></section>
@@ -77,67 +80,100 @@
               <i data-lucide="scan"></i>Подготовить кадр
             </button>
           </div>
-          <div id="pro" hidden>
-            Скорость
-            <select id="speed">
-              <option>1</option>
-              <option>0.6</option>
-              <option>1.5</option>
-            </select>
-            Зум
-            <select id="zoom">
-              <option>1</option>
-              <option>0.85</option>
-              <option>1.15</option>
-            </select>
-          </div>
         </article>
         <button id="take">
           <i data-lucide="radio"></i>В эфир <kbd>Space</kbd>
         </button>
       </section>
+
+      <section id="pro" hidden>
+        <canvas
+          width="720"
+          height="360"
+          aria-label="Вид сверху с направлениями камер"
+        ></canvas>
+        <b>Схема камер · PRO</b>
+        <label
+          >Скорость наведения<select id="speed">
+            <option value="1">1×</option>
+            <option value="0.6">0,6×</option>
+            <option value="1.5">1,5×</option>
+          </select></label
+        >
+        <label
+          >Зум<select id="zoom">
+            <option value="1">1×</option>
+            <option value="0.85">0,85×</option>
+            <option value="1.15">1,15×</option>
+          </select></label
+        >
+      </section>
       <footer>
-        <kbd>1</kbd>–<kbd>4</kbd> Выбор камеры <kbd>Enter</kbd> Подготовить кадр
-        <kbd>Space</kbd> В эфир
+        <span class="shortcuts"
+          ><kbd>1</kbd>–<kbd>4</kbd> Выбор камеры <kbd>Enter</kbd> Подготовить
+          кадр <kbd>Space</kbd> В эфир</span
+        >
         <div class="space"></div>
         <a
           class="source"
           href="https://github.com/uladzemer/LIVE-Director"
           target="_blank"
           rel="noopener noreferrer"
-          >Проект на GitHub ↗</a
-        >
+          >Проект на GitHub <i data-lucide="arrow-up-right"></i
+        ></a>
         <button id="reset">
           <i data-lucide="rotate-ccw"></i>Начать заново
         </button>
       </footer>
     </main>
+
     <div id="launch">
-      <section class="welcome">
-        <div class="identity"></div>
-        <h2>Какой эфир ведём?</h2>
-        <div class="choices">
-          <button id="forumStart">
-            <img src="./src/forum.webp" alt="" /><span>ТРЕНИРОВКА · 01:36</span
-            ><b>Форум</b
-            ><small>Следите за разговором и выбирайте крупность плана.</small
-            ><i>Начать тренировку →</i>
-          </button>
-          <button id="sportStart">
-            <img src="./src/sport.webp" alt="" /><span>СПОРТ · 00:33</span
-            ><b>Футбол</b
-            ><small>Покажите атаку, удар по воротам и реакцию трибун.</small
-            ><i>Вести матч →</i>
+      <section class="welcome" aria-labelledby="title">
+        <div class="identity">
+          <a
+            class="source"
+            href="https://github.com/uladzemer/LIVE-Director"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub <i data-lucide="arrow-up-right"></i
+          ></a>
+        </div>
+        <div class="intro">
+          <h2 id="title">Выберите эфир</h2>
+          <button id="watch">
+            <i data-lucide="circle-play"></i>Как играть <span>00:41</span>
           </button>
         </div>
-        <button id="watch">▶　Как играть · 00:41</button>
-        <a
-          class="source"
-          href="https://github.com/uladzemer/LIVE-Director"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Проект на GitHub ↗</a
-        >
+        <div class="choices">
+          <button id="forumStart">
+            <span class="poster"
+              ><img src="./src/forum.webp" alt="" /><span>01:36</span></span
+            >
+            <span class="summary"
+              ><span class="category">Тренировка</span><b>Форум</b>
+              <small
+                >Следите за разговором, меняйте крупность и показывайте реакцию
+                зала.</small
+              >
+              <span class="action"
+                >Начать тренировку<i data-lucide="arrow-right"></i></span
+            ></span>
+          </button>
+          <button id="sportStart">
+            <span class="poster"
+              ><img src="./src/sport.webp" alt="" /><span>00:33</span></span
+            >
+            <span class="summary"
+              ><span class="category">Спорт</span><b>Футбол</b>
+              <small
+                >Ведите атаку, поймайте момент удара и переключитесь на
+                трибуны.</small
+              >
+              <span class="action"
+                >Вести матч<i data-lucide="arrow-right"></i></span
+            ></span>
+          </button>
+        </div>
       </section>
     </div>
     <dialog></dialog>
