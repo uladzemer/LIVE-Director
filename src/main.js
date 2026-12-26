@@ -1,5 +1,13 @@
 ﻿import "@fontsource-variable/inter";
 import "./style.css";
+import {
+  lang,
+  tr,
+  local,
+  bindLabels,
+  setLanguage,
+  message,
+} from "./language.js";
 import { drawPlan, feedback } from "./plan.js";
 import { compactGPU } from "./device.js";
 import { resource } from "./resource.js";
@@ -47,6 +55,7 @@ createIcons({
 });
 const $ = (s) => document.querySelector(s),
   dialog = $("dialog");
+const translateShell = [$("header"), $("main"), $("#launch")].map(bindLabels);
 const cams = Array.from({ length: 4 }, (_, i) => {
   const b = document.createElement("button");
   b.innerHTML =
@@ -71,7 +80,8 @@ async function useLevel(next) {
     $("#loading") || document.body.appendChild(document.createElement("div"));
   overlay.id = "loading";
   overlay.setAttribute("role", "status");
-  overlay.textContent = "Подготовка камер · " + next.name;
+  overlay.textContent =
+    local("Подготовка камер · ", "Setting up cameras · ") + tr(next.name);
   try {
     if (!stages.has(next)) {
       await loadActors(next.motion);
@@ -87,7 +97,9 @@ async function useLevel(next) {
     last = performance.now();
     loading = false;
   } catch (error) {
-    overlay.textContent = "Не удалось подготовить сцену. Обновите страницу.";
+    overlay.textContent = tr(
+      "Не удалось подготовить сцену. Обновите страницу.",
+    );
     console.error(error);
   }
 }
@@ -111,8 +123,8 @@ function start() {
   review = null;
   warning = "";
   playing = false;
-  $("#level b").textContent = level.name;
-  $("#mode b").textContent = advanced ? "Без подсказок" : "Обучение";
+  $("#level b").textContent = tr(level.name);
+  $("#mode b").textContent = tr(advanced ? "Без подсказок" : "Обучение");
   $("#total").textContent = "/ " + clock(Math.ceil(m.duration));
   refresh(true);
 }
@@ -123,9 +135,9 @@ function refresh(change = false) {
   const got = m.done.has(m.index) && m.ops[m.pg].key === cue.key;
   $("#duration").textContent = running ? clock(t - m.timeline.at(t).t) : "";
   $("time").textContent = clock(t);
-  $("#objective").textContent = advanced ? "СОБЫТИЕ" : "ЗАДАНИЕ";
+  $("#objective").textContent = tr(advanced ? "СОБЫТИЕ" : "ЗАДАНИЕ");
   $("#number").textContent = m.index + 1 + " / " + level.events.length;
-  $("h2").textContent = advanced ? cue.event : cue.task;
+  $("h2").textContent = tr(advanced ? cue.event : cue.task);
   const id = m.ops.find((o) => o.key === cue.key)?.id;
   const liveTarget = m.ops[m.pg].key === cue.key;
   const following =
@@ -135,12 +147,17 @@ function refresh(change = false) {
     m.canFrame(m.pv, following) &&
     !m.ops.some((o) => o.key === following);
   const tip = got
-    ? "✓ Кадр засчитан. " + feedback(cue, level)
+    ? local("✓ Кадр засчитан. ", "✓ Shot counted. ") + tr(feedback(cue, level))
     : t > cue.moment && t - m.hold > cue.moment + 1e-8
       ? "Момент уже прошёл. Завершите эфир плавно."
       : liveTarget
         ? planAhead && !busy
-          ? "До гола подготовьте план «" + level.shots[following][0] + "»"
+          ? local(
+              "До гола подготовьте план «" + level.shots[following][0] + "»",
+              "Prepare the " +
+                tr(level.shots[following][0]) +
+                " shot before the goal",
+            )
           : t < cue.moment
             ? cue.holdTip
             : "Удерживайте кадр две секунды"
@@ -149,28 +166,36 @@ function refresh(change = false) {
           : op.key === cue.key
             ? "Кадр готов. Нажмите «В эфир»"
             : id != null
-              ? "Выберите CAM 0" + (id + 1) + " и нажмите «В эфир»"
+              ? local("Выберите CAM 0", "Select CAM 0") +
+                (id + 1) +
+                local(" и нажмите «В эфир»", " and tap Go live")
               : cue.key === "goal" && m.pv !== 2
                 ? "Выберите CAM 03 за воротами"
                 : cue.key === "crowd" && m.pv !== 3
                   ? "Выберите CAM 04 для реакции"
-                  : "Выберите «" +
-                    level.shots[cue.key][0] +
-                    "» и подготовьте кадр";
-  $("#tip").textContent = t < until && warning ? warning : advanced ? "" : tip;
+                  : local(
+                      "Выберите «" +
+                        level.shots[cue.key][0] +
+                        "» и подготовьте кадр",
+                      "Select " +
+                        tr(level.shots[cue.key][0]) +
+                        " and tap Prepare shot",
+                    );
+  $("#tip").textContent =
+    t < until && warning ? message(warning) : advanced ? "" : tr(tip);
   $("#tip").style.color =
     t < until && warning ? "#ff8a90" : got && !advanced ? "var(--green)" : "";
-  $("#left").textContent = Math.ceil(cue.end - t) + " с";
+  $("#left").textContent = Math.ceil(cue.end - t) + local(" с", " s");
   $("#meter").style.transform =
     "scaleX(" + (cue.end - t) / (cue.end - cue.start) + ")";
-  $("#operator").textContent = "ОПЕРАТОР 0" + (m.pv + 1);
-  $("#ready").textContent = busy ? "В работе…" : "● Готов";
+  $("#operator").textContent = local("ОПЕРАТОР 0", "OPERATOR 0") + (m.pv + 1);
+  $("#ready").textContent = tr(busy ? "В работе…" : "● Готов");
   $("#ready").style.color = busy ? "var(--accent)" : "";
   $("#take").disabled = $("#prepare").disabled = busy;
   if (change) {
     $("#shot").innerHTML = Object.entries(level.shots)
       .filter(([k]) => m.canFrame(m.pv, k))
-      .map(([k, v]) => '<option value="' + k + '">' + v[0] + "</option>")
+      .map(([k, v]) => '<option value="' + k + '">' + tr(v[0]) + "</option>")
       .join("");
     const proposed = planAhead ? following : cue.key;
     $("#shot").value =
@@ -181,12 +206,12 @@ function refresh(change = false) {
     const o = m.ops[i];
     c.className = i === m.pg ? "red" : i === m.pv ? "green" : "";
     c.lastChild.textContent =
-      o.progress(t) < 1 ? "Наведение…" : level.shots[o.key][0];
+      o.progress(t) < 1 ? tr("Наведение…") : tr(level.shots[o.key][0]);
   });
   [m.pv, m.pg].forEach((i, j) => {
     const box = views[j].parentNode;
     box.querySelector("code").textContent = "CAM 0" + (i + 1);
-    box.querySelector("em").textContent = !j && busy ? "Наведение…" : "";
+    box.querySelector("em").textContent = !j && busy ? tr("Наведение…") : "";
   });
 }
 $("#prepare").onclick = () => {
@@ -211,6 +236,7 @@ function popup(title, body, actions = {}, close = "Вернуться") {
     };
     dialog.append(b);
   }
+  bindLabels(dialog);
   dialog.showModal();
 }
 $("#pause").onclick = () =>
@@ -236,6 +262,7 @@ $("#settings").onclick = () =>
           $("#speed").value = 1;
           $("#zoom").value = m.current.zoom;
         },
+      [local("Язык · English", "Language · Russian")]: switchLanguage,
     },
   );
 $("#mode").onclick = () =>
@@ -260,16 +287,18 @@ $("#level").onclick = () =>
 function results() {
   review = null;
   popup(
-    "Оценка эфира — " + m.score + " из 5",
-    "<p>Выполнено заданий " +
+    local("Оценка эфира — ", "Broadcast score — ") +
+      m.score +
+      local(" из 5", " out of 5"),
+    local("<p>Выполнено заданий ", "<p>Tasks completed ") +
       m.done.size +
-      " из " +
+      local(" из ", " of ") +
       level.events.length +
-      " · Склеек " +
+      local(" · Склеек ", " · Cuts ") +
       (m.timeline.cuts.length - 1) +
       "</p>" +
       (m.errors
-        .map((e) => "<p>" + clock(e.t) + "　" + e.reason + "</p>")
+        .map((e) => "<p>" + clock(e.t) + "　" + message(e.reason) + "</p>")
         .join("") || "<p>Ошибок нет</p>"),
     { "Повтор эфира": replay },
     "Новый эфир",
@@ -309,7 +338,8 @@ function replay() {
   reviewCuts = m.timeline.segments();
   for (const cut of reviewCuts) {
     const button = document.createElement("button");
-    button.textContent = frameClock(cut.t) + " · " + level.shots[cut.key][0];
+    button.textContent =
+      frameClock(cut.t) + " · " + tr(level.shots[cut.key][0]);
     button.onclick = () => {
       review = cut.t;
       playing = false;
@@ -376,8 +406,9 @@ function loop(now) {
     if (review >= m.duration) playing = false;
     $("#backFrame").disabled = review <= 0;
     $("#nextFrame").disabled = review >= m.duration;
-    $("#play").textContent =
-      review >= m.duration ? "Ещё раз" : playing ? "Пауза" : "Продолжить";
+    $("#play").textContent = tr(
+      review >= m.duration ? "Ещё раз" : playing ? "Пауза" : "Продолжить",
+    );
     const monitor = $("dialog canvas");
     if (previousReview === review && lastWidth === monitor.clientWidth) return;
     lastWidth = monitor.clientWidth;
@@ -402,7 +433,7 @@ function loop(now) {
       "　CAM 0" +
       (c.id + 1) +
       " · " +
-      level.shots[c.key][0];
+      tr(level.shots[c.key][0]);
     stage.draw(m, [monitor], review);
     return;
   }
@@ -441,7 +472,7 @@ function guide() {
     "Закрыть",
   );
   const player = dialog.querySelector("video");
-  player.src = resource("guide.mp4");
+  player.src = resource(local("guide.mp4", "guide-en.mp4"));
   // Help closes just before this dialog reopens. Its queued close event
   // must not stop the new video.
   function stopGuide() {
@@ -453,3 +484,28 @@ function guide() {
   dialog.addEventListener("close", stopGuide);
 }
 $("#watch").onclick = guide;
+
+function switchLanguage() {
+  setLanguage(local("en", "ru"));
+  translateShell.forEach((apply) => apply());
+  if (!m) {
+    updateLanguageButton();
+    return;
+  }
+  const shot = $("#shot").value,
+    zoom = $("#zoom").value;
+  $("#level b").textContent = tr(level.name);
+  $("#mode b").textContent = tr(advanced ? "Без подсказок" : "Обучение");
+  refresh(true);
+  $("#shot").value = shot;
+  $("#zoom").value = zoom;
+}
+function updateLanguageButton() {
+  const button = $("#language");
+  button.textContent = local("EN", "RU");
+  button.title = local("Переключить на английский", "Switch to Russian");
+  button.setAttribute("aria-label", button.title);
+  button.lang = lang;
+}
+$("#language").onclick = switchLanguage;
+updateLanguageButton();

@@ -326,6 +326,70 @@
       const buttons = Array.from(document.querySelectorAll("nav button"));
       const pictures = Array.from(document.querySelectorAll("figure img"));
       const caption = document.querySelector("p");
+
+      const url = new URL(location.href);
+      let preferred = url.searchParams.get("lang");
+      try {
+        preferred ||= localStorage.getItem("live-director-language");
+      } catch {}
+      const en =
+        preferred === "en" ||
+        (preferred !== "ru" && !/^ru(-|$)/i.test(navigator.language));
+      const toggle = document.createElement("button");
+      toggle.textContent = en ? "RU" : "EN";
+      toggle.title = en ? "Switch to Russian" : "Переключить на английский";
+      toggle.onclick = () => {
+        const next = en ? "ru" : "en";
+        try {
+          localStorage.setItem("live-director-language", next);
+        } catch {}
+        url.searchParams.set("lang", next);
+        location.assign(url.href);
+      };
+      document.querySelector("#app").before(toggle);
+      if (en) {
+        document.documentElement.lang = "en";
+        document.title = "LIVE DIRECTOR · Character comparison";
+        const labels = {
+          "#app": "Play now ↗",
+          h1: "Forum before and after",
+          h2: "See the characters in motion",
+          small: "Forum and Football · 31 seconds · Silent gameplay footage",
+          "footer a": "Download video ↓",
+          "footer a:last-child": "Back to comparison ↑",
+        };
+        for (const [sel, label] of Object.entries(labels))
+          document.querySelector(sel).textContent = label;
+        document.querySelector("nav").ariaLabel = "Select a shot";
+        document.querySelector("section").ariaLabel = "Gameplay screenshots";
+        document.querySelector("video").ariaLabel = "Both scenarios in action";
+        document.querySelectorAll("figcaption").forEach((el, i) => {
+          el.firstChild.textContent = i
+            ? "Updated version"
+            : "Original version";
+          el.lastChild.textContent = i ? "AFTER" : "BEFORE";
+        });
+        const names = [
+          "Two speakers",
+          "Alex",
+          "Anna",
+          "Host",
+          "Audience",
+          "Wide shot",
+        ];
+        const descriptions = [
+          "As Anna joins the conversation, Alex turns to listen and rests his arm on the chair. His hands and feet shift with his body.",
+          "Alex uses gestures to emphasize his point. The close-up shows his expressions, finger movements and lapel microphone.",
+          "Anna opens her right hand, then emphasizes a point with her left. Her hands return to her lap during a pause.",
+          "The host checks his notes, looks up and asks a question. One hand holds the cards while the other is free to gesture.",
+          "People follow the speaker and start clapping at different times. The rhythm, reach and posture vary from seat to seat.",
+          "The wide shot shows all three participants shifting their weight, leaning on the chairs and turning towards one another.",
+        ];
+        buttons.forEach((b, i) => {
+          b.textContent = names[i];
+          shots[i][2] = descriptions[i];
+        });
+      }
       buttons.forEach((button, index) => {
         button.onclick = () => {
           const shot = shots[index];
@@ -333,7 +397,13 @@
             img.src = img.parentElement.href = shot[n] + ".png";
             img.alt =
               button.textContent +
-              (n === 0 ? " в первой версии" : " в новой версии");
+              (en
+                ? n === 0
+                  ? " before"
+                  : " after"
+                : n === 0
+                  ? " в первой версии"
+                  : " в новой версии");
           });
           buttons.forEach((b) =>
             b.setAttribute("aria-pressed", String(b === button)),
@@ -352,8 +422,13 @@
           next.click();
         };
       });
-      if (location.protocol === "file:")
-        document.querySelector("#app").href = "http://localhost:5173/";
+      buttons[0].click();
+      document.querySelector("#app").href =
+        (location.protocol === "file:"
+          ? "https://uladzemer.github.io/LIVE-Director/"
+          : "../") +
+        "?lang=" +
+        (en ? "en" : "ru");
     </script>
   </body>
 </html>

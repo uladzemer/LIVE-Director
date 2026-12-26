@@ -1234,3 +1234,31 @@ dialog video {
     padding: 0 8px;
   }
 }
+#language {
+  margin-left: auto;
+  min-width: 44px;
+  padding: 0 10px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.identity .source {
+  margin-left: 8px;
+}
+html[lang="en"] #take {
+  white-space: nowrap;
+}
+@media (max-width: 374px) {
+  .identity .source {
+    margin: 0;
+  }
+  .identity {
+    gap: 4px;
+  }
+  html[lang="en"] .intro h2 {
+    font-size: 18px;
+  }
+  html[lang="en"] #watch {
+    padding: 0 8px;
+  }
+}

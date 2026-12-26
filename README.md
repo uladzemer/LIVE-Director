@@ -1,78 +1,90 @@
-﻿# LIVE DIRECTOR
+# LIVE DIRECTOR
 
-[Играть на GitHub Pages](https://uladzemer.github.io/LIVE-Director/) · [Демонстрация и сравнение](https://uladzemer.github.io/LIVE-Director/preview/comparison.html) · [Скачать автономную версию](https://github.com/uladzemer/LIVE-Director/releases/latest/download/LIVE-DIRECTOR.zip)
+**English** · [Русский](README.ru.md)
 
-Браузерная игра о режиссуре прямого эфира. Четыре виртуальных оператора снимают одну трёхмерную сцену. Зритель видит изображение PROGRAM. Игрок проверяет следующий план на мониторе PREVIEW, даёт команды и выбирает момент склейки.
+[Play in your browser](https://uladzemer.github.io/LIVE-Director/) · [Watch the 41-second tutorial](https://uladzemer.github.io/LIVE-Director/guide-en.mp4) · [Download the offline game](https://github.com/uladzemer/LIVE-Director/releases/latest/download/LIVE-DIRECTOR.zip)
 
-[Сравнить шесть планов до и после](preview/comparison.html) · [Посмотреть 31 секунду из двух уровней](preview/live-director.mp4) · [Два спикера](preview/forum.png) · [Крупный план](preview/anna.png) · [Удар по воротам](preview/football.png)
+Four cameras cover one live 3D scene. You decide what the audience sees. Line up your next shot in the green PREVIEW monitor, check the framing, then cut to the red PROGRAM feed.
 
-## Запуск
+[![Forum control room with Anna in preview, Alex on air and four live camera feeds](docs/forum-en.jpg)](docs/forum-en.jpg)
 
-В автономной версии откройте `offline/LIVE-DIRECTOR.html` в браузере с WebGL 2. Если вы скачали ZIP, сначала извлеките из него HTML-файл. Он содержит оба уровня, модели, текстуры, шрифт и тексты лицензий. Для игры с диска подключение к сети не требуется.
+**Forum · 96 seconds** — follow the speaker, cut to a two-shot when the conversation opens up and show the audience when they applaud.
 
-Чтобы запустить проект из исходников, нужны Node.js 22.12+ или 24 и браузер с WebGL 2. В Windows PowerShell выполните в каталоге проекта
+[![Football control room with the goal camera in preview and the attack on air](docs/football-en.jpg)](docs/football-en.jpg)
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
+**Football · 33 seconds** — cover the strike, the goalscorer, the crowd and the high-five. The action determines when to cut.
+
+[Compare six camera shots](https://uladzemer.github.io/LIVE-Director/preview/comparison.html?lang=en) · [Watch 31 seconds of gameplay](https://uladzemer.github.io/LIVE-Director/preview/live-director.mp4)
+
+## Language
+
+The game starts in Russian if Russian is the primary browser language. All other locales default to English. Use EN or RU on the start screen or change the language in Settings during a broadcast. The browser remembers your choice when local storage is available. A link with `?lang=en` or `?lang=ru` overrides the default.
+
+## Run locally
+
+Use a browser with WebGL 2. For offline play, extract the ZIP and open `LIVE-DIRECTOR.html`. Both levels, models, textures, fonts, tutorials and licenses are embedded.
+
+To run from source, install Node.js 22.12+ or 24, then run
+
+```sh
+npm ci
+npm run dev
 ```
 
-Откройте адрес Vite, обычно [localhost:5173](http://localhost:5173/). Модели, текстуры и шрифт загружаются с того же сервера. Чтобы получить автономный HTML из исходников, выполните `npm.cmd run build:offline`. Для развёртывания в корне сайта или подкаталоге выполните `npm.cmd run build` и разместите содержимое `dist` на HTTP-сервере. Команда `npm.cmd run preview` запускает локальный просмотр сборки.
+Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173/). Use `npm run build` for a static site in `dist`, `npm run preview` to serve it, or `npm run build:offline` for a self-contained HTML file. The GitHub Pages workflow also copies the comparison gallery from `preview`.
 
-## Первый эфир
+## Direct your first broadcast
 
-На стартовом экране выберите «Форум» для тренировки или «Футбол» для спортивной трансляции. Кнопка «Как играть» открывает [вертикальную видеоинструкцию](https://uladzemer.github.io/LIVE-Director/guide.mp4) с русской озвучкой ElevenLabs и экранными подсказками. Ролик длится 41 секунду. В игре он доступен через справку. Просмотр приостанавливает эфир.
+1. Choose **Forum** for guided practice. CAM 02 already has Alex in preview. Tap **Go live** or press Space. The clock starts on your first command or cut.
+2. Hold each requested shot for at least two seconds. Tap a thumbnail or press 1–4 to select a free camera. Green means preview and red means on air.
+3. Choose a shot, tap **Prepare shot** or press Enter, then wait for **Ready**. Check the preview before going live. If the framing is already right, cut directly.
+4. CAM 04 covers reactions. In Football, keep CAM 03 on air until the ball crosses the goal line. Prepare a close-up of the striker on a free camera while you wait.
+5. Press Esc to pause. The PROGRAM timer shows the current shot duration. Enable PRO in Settings to adjust zoom and reframing speed. The overhead map shows preview in green, program in red and standby cameras with dashed lines. Switch to Unassisted mode to work from event descriptions alone.
+6. After the show, review mistakes, jump to a cut or scrub the replay. Space pauses or resumes playback. The arrow keys step by 1/30 of a second. Choose normal, half or quarter speed. Starting a new broadcast clears the previous recording.
 
-1. Слева в PREVIEW уже стоит камера 02 с Алексеем. Нажмите «В эфир» или пробел. Первая команда или склейка запускает часы. До начала участники двигаются в режиме ожидания.
-2. Следите за заданием и эфиром справа. Удерживайте нужный кадр минимум две секунды. Выбирайте свободную камеру клавишами 1–4 или нажатием на миниатюру. Зелёная рамка указывает на выбранную камеру, красная на эфирную.
-3. Выберите план, нажмите «Подготовить кадр» или Enter. Дождитесь отметки «Готов», проверьте композицию в PREVIEW и нажмите пробел. Если план уже выставлен, можно сразу переключаться.
-4. CAM 04 снимает реакцию зала. На стадионе CAM 03 за воротами должна оставаться в эфире до гола. В это время можно подготовить свободную камеру на крупный план форварда.
-5. Esc открывает паузу. Таймер внизу PROGRAM показывает, сколько длится текущий план. Через шестерёнку откройте PRO для настройки зума и скорости наведения. На схеме сверху красная линия показывает направление эфирной камеры, зелёная — выбранной, пунктир — резервных. В режиме «Без подсказок» выбирайте план самостоятельно по описанию события.
-6. После эфира можно просмотреть ошибки, перейти к конкретной склейке или перемотать повтор. Пробел ставит повтор на паузу и возобновляет просмотр. Стрелки ← и → или кнопки под видео двигают запись по одному кадру с шагом 1/30 секунды. Доступны скорости 1×, 0,5× и 0,25×. Запись остаётся в памяти вкладки до нового эфира.
+The **How to play** video has English and Russian narration by ElevenLabs. Opening it from Help pauses the broadcast.
 
-## Сценарии
+## Scenarios and scoring
 
-«Форум» длится 96 секунд. Восемь заданий охватывают открытие дискуссии, разговор спикеров, аплодисменты, вопрос ведущего и завершение встречи. Актёры реагируют на смену говорящего, меняют позу, жестикулируют и переводят взгляд. Когда Алексей поворачивается в кресле, кисть сдвигается вдоль бедра. Анна раскрывает ладонь и второй рукой подчёркивает мысль. Ведущий переводит взгляд на карточки. Модуль `eyeline.js` направляет взгляд слушателей на лицо говорящего с учётом его текущей позы. У каждого места в зале свой темп движений.
+Forum has eight tasks. The host reads cue cards, speakers shift in their seats and track one another with their eyes, and audience members react individually. Football is a staged six-a-side attack with five tasks. The simulation detects the run, goal-line crossing and teammate approach. The front rows include 24 individually rigged fans.
 
-«Футбол» представляет один постановочный эпизод 6 на 6 длительностью около 33 секунд. Моменты смены заданий определяют положение форварда и движение мяча. Игроки ведут мяч, пытаются блокировать удар, празднуют или реагируют на пропущенный гол. Вратарь отталкивается, тянется за мячом, приземляется и встаёт. Затем он поворачивается и идёт к мячу. Пятое задание появляется, когда партнёр догоняет форварда. После плана трибун вернитесь к форварду, чтобы показать, как игроки дают пять. В первых рядах 24 зрителя с отдельными скелетами. Для дальних рядов используются облегчённые копии пяти моделей с разными реакциями.
+Score starts at one plus four times the fraction of tasks completed. Each additional editing error costs 0.45 points. The result rounds down with a minimum of one. Missed tasks only affect the completion fraction. The rules check timing, shot size, subject, camera angle, screen direction and cutaways. They do not detect occluded faces from pixels.
 
-Анимация процедурная. Речь обозначена артикуляцией без звука. Захват движений, симуляция ткани и акустика не используются. Мелкие пересечения одежды при крайних положениях возможны. Концерт отложен на следующий этап.
+Character animation is procedural. The speakers articulate silently. Clothing can intersect in extreme poses. There is no cloth simulation or motion capture. A concert scenario is planned for a later stage.
 
-## Оценка
+## Architecture
 
-Базовая оценка равна 1 плюс четыре балла, умноженные на долю выполненных заданий. Каждая дополнительная ошибка снимает 0,45 балла. Результат округляется вниз, минимум 1. Пропуск влияет только на долю выполненных заданий. Правила учитывают длительность, своевременность, объект, масштаб, близость ракурсов, пересечение оси и уместность перебивки. Оценка опирается на план и события сценария. Автоматического анализа перекрытий лиц в изображении нет.
+| Modules in `src`                                                                                            | Responsibilities                                                       |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `resource.js`, `cast.js`, `actors.js`                                                                       | Load the cast and local or embedded GLB assets.                        |
+| `rig.js`, `seated.js`, `conversation.js`, `eyeline.js`, `gestures.js`, `expression.js`                      | Solve limb positions and animate posture, speech, gaze and gestures.   |
+| `detail.js`, `chair.js`, `contact.js`, `notes.js`, `lapel.js`, `table.js`                                   | Refine foreground geometry and build studio props and contact shadows. |
+| `stage.js`, `pitch.js`, `forum.js`, `match.js`                                                              | Build both scenes and define positions, shot types and events.         |
+| `athletes.js`, `keeper.js`, `reactions.js`, `celebration.js`, `kits.js`, `scarf.js`, `stands.js`, `turf.js` | Animate players and build uniforms, crowds and playing surface.        |
+| `cameras.js`, `optics.js`, `plan.js`                                                                        | Control framing, focus and the PRO map.                                |
+| `mixer.js`                                                                                                  | Manage operators, switching, scoring and the cut timeline.             |
+| `main.js`, `language.js`, `en.json`                                                                         | Handle controls, localization, time, results and replay.               |
 
-## Устройство
+A single WebGL renderer shares scene updates and shadows across views. The monitor and thumbnail reuse the same frame. Standby feeds refresh in rotation. Touch devices use lighter distant crowds. Replay reconstructs each pose from the clock, lead-in and recorded cuts.
 
-- `src/resource.js` выбирает встроенные ресурсы автономной версии или файлы на сервере. `src/cast.js` и `src/actors.js` задают состав участников и загружают локальные GLB. Модели футболистов и дальних рядов нужны только на стадионе.
-- `src/rig.js` решает положение локтей, коленей, стоп и кистей относительно опорных точек. `seated.js`, `conversation.js`, `gestures.js`, `expression.js` отвечают за позы, очерёдность реплик, жесты, взгляд, моргание и артикуляцию.
-- `src/detail.js` уточняет геометрию переднего плана, веса скелета и мимику. `chair.js`, `contact.js`, `notes.js`, `lapel.js` и `table.js` определяют кресла, контактные тени, карточки, микрофоны и столики.
-- `src/stage.js` и `src/pitch.js` строят площадки. `forum.js` и `match.js` задают позиции камер, планы и события. Модуль `athletes.js` использует траектории игроков, `keeper.js` и `reactions.js` управляют броском и реакциями. За празднование гола отвечает `celebration.js`, за газон — `turf.js`. За форму и зрителей отвечают `kits.js`, `scarf.js` и `stands.js`.
-- `src/cameras.js` и `src/optics.js` управляют ракурсом, масштабом и глубиной резкости. Модуль `src/plan.js` берёт направления из отрисованных кадров и выводит схему камер в PRO. Один WebGL-рендерер обслуживает все виды. Матрицы сцены и тени рассчитываются один раз для всех камер. Монитор и миниатюра одной камеры используют один кадр. Резервные планы обновляются по очереди. На узких экранах ограничены разрешение и частота кадров. На смартфонах, сенсорных планшетах и при ширине окна меньше 700 пикселей для дальних рядов используется упрощённая сетка. У первых рядов сохраняются полные модели.
-- `src/mixer.js` содержит Operator, Mixer, Timeline и правила оценки. Для повтора достаточно времени, номера камеры, ключа плана, зума и длительности ожидания перед эфиром. Положение и мимика вычисляются из времени и восстанавливаются при перемотке в обе стороны.
-- `src/main.js` управляет интерфейсом, временем, режимами, разбором и повтором.
+## Tests and media
 
-## Проверки
+- `npm test` checks editing rules, events, replay, joint motion, contact with surfaces, applause and the goalkeeper dive.
+- With Chrome and the dev server on port 5173, run `npm run test:browser` for both levels and a pixel comparison between live and replay frames. Use `node tools/languages.js` to verify language selection and switching. Pass `--capture` to update the README screenshots.
+- `npm run test:production` builds and tests touch controls, scoring and replay. `npm run test:offline` runs the same checks with browser networking disabled.
+- `node tools/frames.js` and `node tools/frames.js --football` capture sample shots. `npm run preview:video` uses FFmpeg with libx264 on PATH or via `FFMPEG_PATH` to render the silent demo and nine stills. The gallery pairs six forum shots with earlier captures. The demo uses selected cuts while the in-game replay follows your decisions.
 
-`npm.cmd test` проверяет оба сценария, ошибочные склейки, пропущенный удар, ось съёмки, движение мяча, а также положение суставов и поверхности загруженных GLB. В тесты входят опора стоп и ладоней, сгиб запястий, ритм аплодисментов, плавность поз, артикуляция, движение вратаря и воспроизведение после перемотки.
+## Models and licenses
 
-При запущенном сервере на порту 5173 и установленном Google Chrome выполните `npm.cmd run test:browser`. Playwright подаёт управляемые шаги игрового времени, нажимает кнопки и клавиши, проверяет оценку, перемотку, мобильную ширину, паузу и PRO. Проверка рендера сравнивает пиксели PROGRAM с повтором. Отдельный запуск доступен через `npm.cmd run test:render`. Тестовые снимки сохраняются в `raw`.
+All human models and source material maps come from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars), © Microsoft 2020, under the [MIT license](public/Rocketbox-LICENSE.md).
 
-`npm.cmd run test:production` собирает `dist` и запускает временный HTTP-сервер. В Google Chrome с эмуляцией касаний Playwright проверяет пять размеров окна, управление на форуме, футбол в реальном времени, оценку и покадровый повтор. Для этой проверки сервер разработки не нужен. Команда `npm.cmd run test:offline` выполняет тот же сценарий с локального HTML-файла при отключённой сети браузера.
+| Cast             | Models                                                                                                                                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Alex, Anna, host | Business_Male_03, Business_Female_02, Business_Male_04                                                                                                                                                   |
+| Audience         | Female_Adult_02, Female_Adult_14, Female_Adult_15, Male_Adult_03, Male_Adult_05, Male_Adult_07, Male_Adult_08, Male_Adult_16, Business_Female_01, Business_Female_04, Business_Male_02, Business_Male_05 |
+| Additional fans  | Female_Adult_08, Female_Adult_13, Male_Adult_12, Male_Adult_17                                                                                                                                           |
+| Players          | Sports_Male_02 and Sports_Male_03 with alternate heads from the same collection                                                                                                                          |
 
-Команды `node tools/frames.js` и `node tools/frames.js --football` сохраняют контрольные планы. Для повторной записи ролика нужен FFmpeg с libx264 в PATH либо путь к нему в переменной окружения `FFMPEG_PATH`. Команда `npm.cmd run preview:video` выводит в `preview` ролик и девять кадров из игровой 3D-сцены. Страница `preview/comparison.html` использует шесть планов форума и архивные снимки `old*.png`. Её можно открыть напрямую с диска. Демо и снимки хранятся отдельно от `dist`. Это отдельная демонстрация с выбранными склейками. Внутриигровой повтор использует решения игрока.
+FBX rigs were converted to GLB and textures to WebP. Featured models retain 16 facial shapes. Team graphics and scenery are generated locally. The lightweight distant crowd is stored in `stands.glb`.
 
-## Модели и лицензии
-
-Все исходные модели людей и карты их материалов взяты из [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars) под [лицензией MIT](public/Rocketbox-LICENSE.md), © Microsoft 2020.
-
-| Участники                 | Модели                                                                                                                                                                                                   |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Алексей, Анна, ведущий    | Business_Male_03, Business_Female_02, Business_Male_04                                                                                                                                                   |
-| Зрители                   | Female_Adult_02, Female_Adult_14, Female_Adult_15, Male_Adult_03, Male_Adult_05, Male_Adult_07, Male_Adult_08, Male_Adult_16, Business_Female_01, Business_Female_04, Business_Male_02, Business_Male_05 |
-| Дополнительные болельщики | Female_Adult_08, Female_Adult_13, Male_Adult_12, Male_Adult_17                                                                                                                                           |
-| Футболисты                | Sports_Male_02, Sports_Male_03 с вариантами лиц из того же набора                                                                                                                                        |
-
-Геометрия и скелеты преобразованы из FBX в GLB, текстуры сжаты в WebP. Для главных персонажей и ряда зрителей сохранены 16 лицевых форм. Номера, цвета и эмблемы команд формируются в браузере. Для дальних рядов из тех же персонажей подготовлен `stands.glb`. Декорации и графика сцены генерируются в проекте.
-
-Все необходимые игре файлы уже находятся в `public`. Для воспроизведения конвертации можно запустить `npm.cmd run assets` с установленным curl. Команда скачивает выбранные исходники фиксированной ревизии Microsoft Rocketbox в `raw`, конвертирует их и строит облегчённые модели трибун. В сборку входят лицензии [Three.js](public/Three-LICENSE.txt), [Lucide](public/Lucide-LICENSE.txt), [Inter](public/Inter-LICENSE.txt) и Rocketbox.
+All required assets ship in `public` or `src`. To regenerate character assets, install curl and run `npm run assets`. This fetches a pinned Rocketbox revision into `raw` and rebuilds the models and stands. Other bundled licenses cover [Three.js](public/Three-LICENSE.txt), [Lucide](public/Lucide-LICENSE.txt) and [Inter](public/Inter-LICENSE.txt).

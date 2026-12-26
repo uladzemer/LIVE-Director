@@ -5,7 +5,10 @@ let b = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader"],
 });
-let p = await b.newPage({ viewport: { width: 1366, height: 900 } });
+let p = await b.newPage({
+  locale: "ru-RU",
+  viewport: { width: 1366, height: 900 },
+});
 p.on("pageerror", (e) => console.log(e.message));
 p.on("console", (m) => {
   if (m.type() === "error") console.log(m.text().slice(0, 200));

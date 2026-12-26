@@ -25,6 +25,7 @@ const browser = await chromium.launch({
 });
 try {
   const p = await browser.newPage({
+    locale: "ru-RU",
     viewport: { width: 390, height: 844 },
     isMobile: true,
     hasTouch: true,
